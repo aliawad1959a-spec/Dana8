@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="en" id="htmlElement">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paw Palace Hotel – Luxury Canine Retreat</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<!-- Audio Elements for Sound Effects -->
+<audio id="clickSound" preload="auto" style="display:none;" volume="0.5">
+  <source src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" type="audio/mpeg">
+  <source src="https://www.soundjay.com/buttons/sounds/button-16.mp3" type="audio/mpeg">
+</audio>
+<audio id="dogBarkSound" preload="auto" style="display:none;">
+  <source src="https://www.soundjay.com/nature/sounds/dog-bark-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- ===== NAVBAR ===== -->
+<nav class="navbar">
+  <div class="container">
+    <div class="nav-logo">
+      <div class="logo-icon">🐾</div>
+      <div class="logo-text">
+        <h2 class="translatable" data-en="Paw Palace Hotel" data-ar="فندق باو باليس">Paw Palace Hotel</h2>
+        <p class="translatable" data-en="Luxury Canine Retreat" data-ar="ملاذ فاخر للكلاب">Luxury Canine Retreat</p>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#" class="active translatable" data-en="Home" data-ar="الرئيسية" onclick="showPage('home',this)">Home</a></li>
+      <li><a href="#" class="translatable" data-en="Services" data-ar="الخدمات" onclick="showPage('services',this)">Services</a></li>
+      <li><a href="#" class="translatable" data-en="Packages" data-ar="الحزم" onclick="showPage('packages',this)">Packages</a></li>
+      <li><a href="#" class="translatable" data-en="Gallery" data-ar="المعرض" onclick="showPage('gallery',this)">Gallery</a></li>
+      <li><a href="#" class="translatable" data-en="Contact" data-ar="اتصل بنا" onclick="showPage('contact',this)">Contact</a></li>
+    </ul>
+    <div class="nav-controls">
+      <button class="lang-toggle" onclick="toggleLanguage()" title="Toggle Language" aria-label="Toggle Language">
+        <span id="langToggleText">العربية</span>
+      </button>
+      <button class="nav-book translatable" data-en="Book Now" data-ar="احجز الآن" onclick="showPage('booking',document.querySelector('.nav-links a'))">Book Now</button>
+    </div>
+    <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Nav -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#" class="translatable" data-en="Home" data-ar="الرئيسية" onclick="showPage('home',null);closeMobileNav()">Home</a>
+  <a href="#" class="translatable" data-en="Services" data-ar="الخدمات" onclick="showPage('services',null);closeMobileNav()">Services</a>
+  <a href="#" class="translatable" data-en="Packages" data-ar="الحزم" onclick="showPage('packages',null);closeMobileNav()">Packages</a>
+  <a href="#" class="translatable" data-en="Gallery" data-ar="المعرض" onclick="showPage('gallery',null);closeMobileNav()">Gallery</a>
+  <a href="#" class="translatable" data-en="Contact" data-ar="اتصل بنا" onclick="showPage('contact',null);closeMobileNav()">Contact</a>
+  <a href="#" class="translatable" data-en="Book Now" data-ar="احجز الآن" onclick="showPage('booking',null);closeMobileNav()">Book Now</a>
+</div>
+
+<!-- ===========================
+     HOME PAGE
+     =========================== -->
+<div class="page active" id="page-home">
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=80" alt="Dog in luxury setting" />
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <h1 class="translatable" data-en="Welcome to Paw Palace Hotel" data-ar="مرحباً بك في فندق باو باليس">Welcome to Paw Palace Hotel</h1>
+      <p class="translatable" data-en="Where luxury meets exceptional care for your beloved companions" data-ar="حيث يلتقي الفخامة برعاية استثنائية لرفاقك الأعزاء">Where luxury meets exceptional care for your beloved companions</p>
+      <div class="hero-buttons">
+        <button class="btn-primary translatable" data-en="Book Now →" data-ar="احجز الآن →" onclick="showPage('booking',null)">Book Now →</button>
+        <button class="btn-outline translatable" data-en="Explore Services" data-ar="استكشف الخدمات" onclick="showPage('services',null)">Explore Services</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Services -->
+  <section class="services-section">
+    <div class="container">
+      <h2 class="section-title translatable" data-en="Our Premium Services" data-ar="خدماتنا الفاخرة">Our Premium Services</h2>
+      <p class="section-subtitle translatable" data-en="We offer a comprehensive range of luxury services designed to keep your furry friend happy, healthy, and comfortable." data-ar="نقدم مجموعة شاملة من الخدمات الفاخرة المصممة للحفاظ على سعادة صديقك الفروي وصحته وراحته.">We offer a comprehensive range of luxury services designed to keep your furry friend happy, healthy, and comfortable.</p>
+      <div class="services-grid">
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?w=800&q=80" alt="Luxury Dog Boarding Suite" />
+          <div class="service-card-body">
+            <div class="service-card-icon">🏠</div>
+            <h3 class="translatable" data-en="Luxury Boarding" data-ar="الإقامة الفاخرة">Luxury Boarding</h3>
+            <p class="translatable" data-en="Spacious, climate-controlled suites with premium bedding and 24/7 attentive care for your dog." data-ar="أجنحة واسعة ومكيفة مع فراش فاخر ورعاية على مدار الساعة لكلبك.">Spacious, climate-controlled suites with premium bedding and 24/7 attentive care for your dog.</p>
+            <button class="text-to-speech-btn" onclick="speakText(event)" title="Listen to this text">🔊</button>
+            <a href="#" class="translatable" data-en="Learn More →" data-ar="تعرف على المزيد →" onclick="showPage('services',null)">Learn More →</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Professional Dog Grooming" />
+          <div class="service-card-body">
+            <div class="service-card-icon">✂️</div>
+            <h3 class="translatable" data-en="Professional Grooming" data-ar="التنظيف الاحترافي">Professional Grooming</h3>
+            <p class="translatable" data-en="Expert grooming sessions tailored to your dog's breed, coat type, and personal style preferences." data-ar="جلسات تنظيف متخصصة مصممة حسب سلالة كلبك ونوع فرائه وتفضيلاتك الشخصية.">Expert grooming sessions tailored to your dog's breed, coat type, and personal style preferences.</p>
+            <button class="text-to-speech-btn" onclick="speakText(event)" title="Listen to this text">🔊</button>
+            <a href="#" class="translatable" data-en="Learn More →" data-ar="تعرف على المزيد →" onclick="showPage('services',null)">Learn More →</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=800&q=80" alt="Professional Dog Training" />
+          <div class="service-card-body">
+            <div class="service-card-icon">🎓</div>
+            <h3 class="translatable" data-en="Training Programs" data-ar="برامج التدريب">Training Programs</h3>
+            <p class="translatable" data-en="Certified trainers provide personalized programs to help your dog reach their full potential." data-ar="يوفر المدربون المعتمدون برامج شخصية لمساعدة كلبك على تحقيق أقصى إمكاناته.">Certified trainers provide personalized programs to help your dog reach their full potential.</p>
+            <button class="text-to-speech-btn" onclick="speakText(event)" title="Listen to this text">🔊</button>
+            <a href="#" class="translatable" data-en="Learn More →" data-ar="تعرف على المزيد →" onclick="showPage('services',null)">Learn More →</a>
+          </div>
+        </div>
+        <div class="service-card">
+          <img src="https://images.unsplash.com/photo-1598133894008-61f7fdb8cc3a?auto=format&fit=crop&w=800&q=80" alt="Professional Dog Walking" />
+          <div class="service-card-body">
+            <div class="service-card-icon">🦮</div>
+            <h3 class="translatable" data-en="Daily Walks" data-ar="المشي اليومي">Daily Walks</h3>
+            <p class="translatable" data-en="Structured daily walks with professional handlers to keep your dog active and mentally stimulated." data-ar="نزهات يومية منظمة مع معالجين محترفين للحفاظ على نشاط كلبك وتحفيزه عقلياً.">Structured daily walks with professional handlers to keep your dog active and mentally stimulated.</p>
+            <button class="text-to-speech-btn" onclick="speakText(event)" title="Listen to this text">🔊</button>
+            <a href="#" class="translatable" data-en="Learn More →" data-ar="تعرف على المزيد →" onclick="showPage('services',null)">Learn More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="packages-section">
+    <div class="container">
+      <h2 class="section-title translatable" data-en="Choose Your Package" data-ar="اختر حزمتك">Choose Your Package</h2>
+      <p class="section-subtitle translatable" data-en="Select the perfect care package to fit your furry friend's lifestyle." data-ar="اختر حزمة الرعاية المثالية التي تناسب نمط حياة صديقك الفروي.">Select the perfect care package to fit your furry friend's lifestyle.</p>
+      <div class="packages-grid">
+        <div class="package-card">
+          <h3 class="translatable" data-en="Classic" data-ar="كلاسيكي">Classic</h3>
+          <div class="package-price">$89 <span class="translatable" data-en="/ per night" data-ar="/ لكل ليلة">/ per night</span></div>
+          <ul class="package-features">
+            <li class="translatable" data-en="Comfortable suite" data-ar="جناح مريح">Comfortable suite</li>
+            <li class="translatable" data-en="Daily meals" data-ar="وجبات يومية">Daily meals</li>
+            <li class="translatable" data-en="Basic grooming" data-ar="تنظيف أساسي">Basic grooming</li>
+            <li class="translatable" data-en="Play sessions" data-ar="جلسات اللعب">Play sessions</li>
+            <li class="translatable" data-en="Daily updates" data-ar="تحديثات يومية">Daily updates</li>
+          </ul>
+          <button class="btn-olive translatable" data-en="Book Classic" data-ar="احجز الكلاسيكي" onclick="showPage('booking',null)" style="width:100%;text-align:center;padding:12px;">Book Classic</button>
+        </div>
+        <div class="package-card featured">
+          <div class="package-badge translatable" data-en="Most Popular" data-ar="الأكثر شهرة">Most Popular</div>
+          <h3 class="translatable" data-en="Premium" data-ar="فاخر">Premium</h3>
+          <div class="package-price">$159 <span class="translatable" data-en="/ per night" data-ar="/ لكل ليلة">/ per night</span></div>
+          <ul class="package-features">
+            <li class="translatable" data-en="Luxury Palace Suite" data-ar="جناح القصر الفاخر">Luxury Palace Suite</li>
+            <li class="translatable" data-en="Premium gourmet meals" data-ar="وجبات غورميه فاخرة">Premium gourmet meals</li>
+            <li class="translatable" data-en="Full spa grooming" data-ar="تنظيف منتجع صحي كامل">Full spa grooming</li>
+            <li class="translatable" data-en="1-on-1 training session" data-ar="جلسة تدريب فردية">1-on-1 training session</li>
+            <li class="translatable" data-en="Unlimited play time" data-ar="وقت لعب غير محدود">Unlimited play time</li>
+            <li class="translatable" data-en="Daily photo reports" data-ar="تقارير صور يومية">Daily photo reports</li>
+          </ul>
+          <button class="btn-primary translatable" data-en="Book Premium" data-ar="احجز فاخر" onclick="showPage('booking',null)" style="width:100%;text-align:center;padding:12px;">Book Premium</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="container">
+      <h2 class="section-title translatable" data-en="Happy Tails &amp; Tales" data-ar="ذيول وحكايات سعيدة">Happy Tails &amp; Tales</h2>
+      <p class="section-subtitle translatable" data-en="See what our satisfied pet parents have to say about their experience." data-ar="اطلع على ما يقوله آباء الحيوانات الأليفة الراضون عن تجربتهم.">See what our satisfied pet parents have to say about their experience.</p>
+      <div class="testimonial-card" id="testimonialCard">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text" id="testimonialText">"The best decision I ever made! My golden retriever Max absolutely loved it here. The staff is incredibly attentive and caring."</p>
+        <div class="testimonial-author">
+          <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" id="testimonialImg" />
+          <div>
+            <div class="name" id="testimonialName">Sarah Johnson</div>
+          </div>
+        </div>
+        <div class="testimonial-dots">
+          <span class="active" onclick="setTestimonial(0)"></span>
+          <span onclick="setTestimonial(1)"></span>
+          <span onclick="setTestimonial(2)"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="translatable" data-en="Ready to Give Your Dog the Royal Treatment?" data-ar="هل أنت مستعد لإعطاء كلبك المعاملة الملكية؟">Ready to Give Your Dog the Royal Treatment?</h2>
+      <p class="translatable" data-en="Book your dog's stay today and let us pamper your precious companion." data-ar="احجز إقامة كلبك اليوم واسمح لنا بدلال رفيقك الثمين.">Book your dog's stay today and let us pamper your precious companion.</p>
+      <button class="btn-primary translatable" data-en="Book Your Stay Now" data-ar="احجز إقامتك الآن" onclick="showPage('booking',null)">Book Your Stay Now</button>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-icon">🐾</div>
+          <h3 class="translatable" data-en="Paw Palace Hotel" data-ar="فندق باو باليس">Paw Palace Hotel</h3>
+          <p class="translatable" data-en="Providing world-class care and luxury accommodations for your beloved canine companions since 2018." data-ar="توفير رعاية عالمية المستوى وإقامة فاخرة لرفاقك الكلاب الأعزاء منذ عام 2018.">Providing world-class care and luxury accommodations for your beloved canine companions since 2018.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Home" data-ar="الرئيسية" onclick="showPage('home',null)">Home</a></li>
+            <li><a href="#" class="translatable" data-en="Services" data-ar="الخدمات" onclick="showPage('services',null)">Services</a></li>
+            <li><a href="#" class="translatable" data-en="Packages" data-ar="الحزم" onclick="showPage('packages',null)">Packages</a></li>
+            <li><a href="#" class="translatable" data-en="Gallery" data-ar="المعرض" onclick="showPage('gallery',null)">Gallery</a></li>
+            <li><a href="#" class="translatable" data-en="Contact" data-ar="اتصل بنا" onclick="showPage('contact',null)">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Services" data-ar="الخدمات">Services</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Dog Boarding" data-ar="إقامة الكلاب">Dog Boarding</a></li>
+            <li><a href="#" class="translatable" data-en="Professional Grooming" data-ar="التنظيف الاحترافي">Professional Grooming</a></li>
+            <li><a href="#" class="translatable" data-en="Training Programs" data-ar="برامج التدريب">Training Programs</a></li>
+            <li><a href="#" class="translatable" data-en="Daily Walks" data-ar="المشي اليومي">Daily Walks</a></li>
+            <li><a href="#" class="translatable" data-en="Puppy Day Care" data-ar="رعاية الجراء النهارية">Puppy Day Care</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h4>
+          <ul class="footer-contact">
+            <li>📞 +1 (555) 123-4567</li>
+            <li>✉️ info@pawpalace.com</li>
+            <li>📍 123 Luxury Lane, Petville, CA 90210</li>
+          </ul>
+          <div class="footer-social">
+            <a href="#">f</a>
+            <a href="#">in</a>
+            <a href="#">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="translatable" data-en="© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved." data-ar="© 2024 فندق باو باليس - ملاذ فاخر للكلاب. جميع الحقوق محفوظة.">© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-home -->
+
+<!-- ===========================
+     SERVICES PAGE
+     =========================== -->
+<div class="page" id="page-services">
+
+  <div class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=80" alt="Services" />
+    </div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1 class="translatable" data-en="Our Premium Services" data-ar="خدماتنا الفاخرة">Our Premium Services</h1>
+      <p class="translatable" data-en="Comprehensive care solutions designed for your dog's happiness and well-being" data-ar="حلول رعاية شاملة مصممة لسعادة كلبك وسلامته">Comprehensive care solutions designed for your dog's happiness and well-being</p>
+    </div>
+  </div>
+
+  <section class="services-page-section">
+    <div class="container">
+
+      <!-- Video Section -->
+      <div class="video-section">
+        <h2 class="section-title translatable" data-en="Watch Our Services in Action" data-ar="شاهد خدماتنا قيد التنفيذ">Watch Our Services in Action</h2>
+        <p class="section-subtitle translatable" data-en="Get a glimpse of how we care for your beloved pets" data-ar="احصل على نظرة على كيفية رعايتنا لحيواناتك الأليفة">Get a glimpse of how we care for your beloved pets</p>
+        <div class="video-container">
+          <iframe width="100%" height="500" src="https://www.youtube.com/embed/loNTb5KPXek" title="Paw Palace Services" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-row">
+        <div class="stat-item">
+          <div class="stat-icon">🏠</div>
+          <h3 class="translatable" data-en="Flexible Stays" data-ar="إقامات مرنة">Flexible Stays</h3>
+          <p class="translatable" data-en="From one night to extended stays" data-ar="من ليلة واحدة إلى إقامات طويلة">From one night to extended stays</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🎓</div>
+          <h3 class="translatable" data-en="Certified Grooming" data-ar="تنظيف معتمد">Certified Grooming</h3>
+          <p class="translatable" data-en="Your pet looks and feels their best" data-ar="حيوانك الأليف يبدو ويشعر بأفضل حالاته">Your pet looks and feels their best</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">🦮</div>
+          <h3 class="translatable" data-en="Luxury Care" data-ar="رعاية فاخرة">Luxury Care</h3>
+          <p class="translatable" data-en="Exceptional care for your companion" data-ar="رعاية استثنائية لرفيقك">Exceptional care for your companion</p>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon">⭐</div>
+          <h3 class="translatable" data-en="Expert Team" data-ar="فريق خبير">Expert Team</h3>
+          <p class="translatable" data-en="Certified professionals on staff" data-ar="متخصصون معتمدون في الموظفين">Certified professionals on staff</p>
+        </div>
+      </div>
+
+      <!-- Service 1 -->
+      <div class="service-detail">
+        <div>
+          <div class="service-detail-tag translatable" data-en="Boarding &amp; Accommodation" data-ar="الإقامة والإسكان">Boarding &amp; Accommodation</div>
+          <h2 class="translatable" data-en="Luxury Dog Boarding" data-ar="إقامة الكلاب الفاخرة">Luxury Dog Boarding</h2>
+          <p class="translatable" data-en="Our luxury boarding facility provides your dog with a comfortable, home-like environment. Each suite is climate-controlled, spacious, and designed to minimize stress while maximizing comfort." data-ar="توفر منشأة الإقامة الفاخرة لدينا لكلبك بيئة مريحة وتشبه المنزل. كل جناح مكيف الهواء وواسع ومصمم لتقليل الإجهاد وتعظيم الراحة.">Our luxury boarding facility provides your dog with a comfortable, home-like environment. Each suite is climate-controlled, spacious, and designed to minimize stress while maximizing comfort.</p>
+          <button class="text-to-speech-btn" onclick="speakText(event)" title="Listen to this text">🔊</button>
+          <ul class="service-features-list">
+            <li class="translatable" data-en="Spacious private suites" data-ar="أجنحة خاصة واسعة">Spacious private suites</li>
+            <li class="translatable" data-en="Comfortable designer beds" data-ar="أسرة مصممة مريحة">Comfortable designer beds</li>
+            <li class="translatable" data-en="Climate-controlled rooms" data-ar="غرف مكيفة الهواء">Climate-controlled rooms</li>
+            <li class="translatable" data-en="24/7 camera monitoring" data-ar="مراقبة الكاميرا 24/7">24/7 camera monitoring</li>
+            <li class="translatable" data-en="Premium bedding &amp; toys" data-ar="فراش فاخر وألعاب">Premium bedding &amp; toys</li>
+            <li class="translatable" data-en="Personalized meal plans" data-ar="خطط وجبات شخصية">Personalized meal plans</li>
+          </ul>
+          <p class="service-price-tag translatable" data-en="Starting at <strong>$89/night</strong>" data-ar="ابتداءً من <strong>89 دولار / ليلة</strong>">Starting at <strong>$89/night</strong></p>
+          <button class="btn-olive translatable" data-en="Book This Service" data-ar="احجز هذه الخدمة" onclick="showPage('booking',null)">Book This Service</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1601758228041-f3b2795255f1?w=700&q=80" alt="Luxury Dog Boarding" />
+      </div>
+
+      <!-- Service 2 -->
+      <div class="service-detail reverse">
+        <div>
+          <div class="service-detail-tag translatable" data-en="Beauty &amp; Grooming" data-ar="الجمال والتنظيف">Beauty &amp; Grooming</div>
+          <h2 class="translatable" data-en="Professional Dog Grooming" data-ar="التنظيف الاحترافي للكلاب">Professional Dog Grooming</h2>
+          <p class="translatable" data-en="Our certified groomers provide top-tier grooming services tailored to your dog's breed, coat type, and individual needs. We use only premium, pet-safe products." data-ar="يوفر مصففونا المعتمدون خدمات تنظيف من الدرجة الأولى مصممة حسب سلالة كلبك ونوع فرائه واحتياجاته الفردية. نستخدم فقط المنتجات الفاخرة والآمنة للحيوانات الأليفة.">Our certified groomers provide top-tier grooming services tailored to your dog's breed, coat type, and individual needs. We use only premium, pet-safe products.</p>
+          <button class="text-to-speech-btn" onclick="speakText(event)" title="Listen to this text">🔊</button>
+          <ul class="service-features-list">
+            <li class="translatable" data-en="Breed-specific grooming" data-ar="تنظيف خاص بالسلالة">Breed-specific grooming</li>
+            <li class="translatable" data-en="Aromatherapy bathing" data-ar="حمام العلاج بالروائح">Aromatherapy bathing</li>
+            <li class="translatable" data-en="Nail trimming" data-ar="قص الأظافر">Nail trimming</li>
+            <li class="translatable" data-en="Teeth brushing" data-ar="تنظيف الأسنان">Teeth brushing</li>
+            <li class="translatable" data-en="Ear cleaning" data-ar="تنظيف الأذنين">Ear cleaning</li>
+            <li class="translatable" data-en="Blueberry facial" data-ar="قناع التوت الأزرق">Blueberry facial</li>
+          </ul>
+          <p class="service-price-tag translatable" data-en="Starting at <strong>$80/session</strong>" data-ar="ابتداءً من <strong>80 دولار / جلسة</strong>">Starting at <strong>$80/session</strong></p>
+          <button class="btn-olive translatable" data-en="Book This Service" data-ar="احجز هذه الخدمة" onclick="showPage('booking',null)">Book This Service</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1516734212186-a967f81ad0d7?auto=format&fit=crop&w=800&q=80" alt="Dog Grooming" />
+      </div>
+
+      <!-- Service 3 -->
+      <div class="service-detail">
+        <div>
+          <div class="service-detail-tag translatable" data-en="Training &amp; Education" data-ar="التدريب والتعليم">Training &amp; Education</div>
+          <h2 class="translatable" data-en="Dog Training Programs" data-ar="برامج تدريب الكلاب">Dog Training Programs</h2>
+          <p class="translatable" data-en="Our certified trainers use positive reinforcement techniques to help your dog develop good behavior, social skills, and obedience. Programs tailored to all ages and breeds." data-ar="يستخدم مدربونا المعتمدون تقنيات التعزيز الإيجابي لمساعدة كلبك على تطوير السلوك الجيد والمهارات الاجتماعية والطاعة. برامج مصممة لجميع الأعمار والسلالات.">Our certified trainers use positive reinforcement techniques to help your dog develop good behavior, social skills, and obedience. Programs tailored to all ages and breeds.</p>
+          <button class="text-to-speech-btn" onclick="speakText(event)" title="Listen to this text">🔊</button>
+          <ul class="service-features-list">
+            <li class="translatable" data-en="Basic obedience training" data-ar="تدريب الطاعة الأساسي">Basic obedience training</li>
+            <li class="translatable" data-en="Behavioral correction" data-ar="تصحيح السلوك">Behavioral correction</li>
+            <li class="translatable" data-en="Puppy socialization" data-ar="تنشئة الجراء الاجتماعية">Puppy socialization</li>
+            <li class="translatable" data-en="Advanced commands" data-ar="الأوامر المتقدمة">Advanced commands</li>
+            <li class="translatable" data-en="Agility training" data-ar="تدريب الرشاقة">Agility training</li>
+            <li class="translatable" data-en="Service dog training" data-ar="تدريب كلاب الخدمة">Service dog training</li>
+          </ul>
+          <p class="service-price-tag translatable" data-en="Starting at <strong>$75/session</strong>" data-ar="ابتداءً من <strong>75 دولار / جلسة</strong>">Starting at <strong>$75/session</strong></p>
+          <button class="btn-olive translatable" data-en="Book This Service" data-ar="احجز هذه الخدمة" onclick="showPage('booking',null)">Book This Service</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=700&q=80" alt="Dog Training" />
+      </div>
+
+      <!-- Service 4 -->
+      <div class="service-detail reverse">
+        <div>
+          <div class="service-detail-tag translatable" data-en="Exercise &amp; Activity" data-ar="التمرين والنشاط">Exercise &amp; Activity</div>
+          <h2 class="translatable" data-en="Daily Dog Walks" data-ar="نزهات الكلاب اليومية">Daily Dog Walks</h2>
+          <p class="translatable" data-en="Our professional dog walkers provide safe, enjoyable walks that keep your dog physically active and mentally stimulated. GPS-tracked routes for your peace of mind." data-ar="يوفر مشاة الكلاب المحترفون لدينا نزهات آمنة وممتعة تحافظ على نشاط كلبك البدني والعقلي. مسارات متتبعة بنظام GPS لراحة بالك.">Our professional dog walkers provide safe, enjoyable walks that keep your dog physically active and mentally stimulated. GPS-tracked routes for your peace of mind.</p>
+          <button class="text-to-speech-btn" onclick="speakText(event)" title="Listen to this text">🔊</button>
+          <ul class="service-features-list">
+            <li class="translatable" data-en="GPS-tracked walks" data-ar="نزهات مع تتبع GPS">GPS-tracked walks</li>
+            <li class="translatable" data-en="30 to 60-min options" data-ar="خيارات من 30 إلى 60 دقيقة">30 to 60-min options</li>
+            <li class="translatable" data-en="Professional handlers" data-ar="معالجون محترفون">Professional handlers</li>
+            <li class="translatable" data-en="Real-time updates" data-ar="تحديثات فورية">Real-time updates</li>
+            <li class="translatable" data-en="Flexible scheduling" data-ar="جدولة مرنة">Flexible scheduling</li>
+            <li class="translatable" data-en="Post-walk report" data-ar="تقرير ما بعد النزهة">Post-walk report</li>
+          </ul>
+          <p class="service-price-tag translatable" data-en="Starting at <strong>$25/hour</strong>" data-ar="ابتداءً من <strong>25 دولار / ساعة</strong>">Starting at <strong>$25/hour</strong></p>
+          <button class="btn-olive translatable" data-en="Book This Service" data-ar="احجز هذه الخدمة" onclick="showPage('booking',null)">Book This Service</button>
+        </div>
+        <img src="https://images.unsplash.com/photo-1598133894008-61f7fdb8cc3a?auto=format&fit=crop&w=800&q=80" alt="Dog Walking" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="translatable" data-en="Not Sure Which Service to Choose?" data-ar="غير متأكد من الخدمة التي تختارها؟">Not Sure Which Service to Choose?</h2>
+      <p class="translatable" data-en="Contact us for a personalized consultation and we'll help you find the perfect care plan." data-ar="اتصل بنا للحصول على استشارة شخصية وسنساعدك في العثور على خطة الرعاية المثالية.">Contact us for a personalized consultation and we'll help you find the perfect care plan.</p>
+      <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary translatable" data-en="Contact Us" data-ar="اتصل بنا" onclick="showPage('contact',null)">Contact Us</button>
+        <button class="btn-outline translatable" data-en="View Packages" data-ar="عرض الحزم" onclick="showPage('packages',null)">View Packages</button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-icon">🐾</div>
+          <h3 class="translatable" data-en="Paw Palace Hotel" data-ar="فندق باو باليس">Paw Palace Hotel</h3>
+          <p class="translatable" data-en="Providing world-class care and luxury accommodations for your beloved canine companions since 2018." data-ar="توفير رعاية عالمية المستوى وإقامة فاخرة لرفاقك الكلاب الأعزاء منذ عام 2018.">Providing world-class care and luxury accommodations for your beloved canine companions since 2018.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Home" data-ar="الرئيسية" onclick="showPage('home',null)">Home</a></li>
+            <li><a href="#" class="translatable" data-en="Services" data-ar="الخدمات" onclick="showPage('services',null)">Services</a></li>
+            <li><a href="#" class="translatable" data-en="Packages" data-ar="الحزم" onclick="showPage('packages',null)">Packages</a></li>
+            <li><a href="#" class="translatable" data-en="Gallery" data-ar="المعرض" onclick="showPage('gallery',null)">Gallery</a></li>
+            <li><a href="#" class="translatable" data-en="Contact" data-ar="اتصل بنا" onclick="showPage('contact',null)">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Services" data-ar="الخدمات">Services</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Dog Boarding" data-ar="إقامة الكلاب">Dog Boarding</a></li>
+            <li><a href="#" class="translatable" data-en="Professional Grooming" data-ar="التنظيف الاحترافي">Professional Grooming</a></li>
+            <li><a href="#" class="translatable" data-en="Training Programs" data-ar="برامج التدريب">Training Programs</a></li>
+            <li><a href="#" class="translatable" data-en="Daily Walks" data-ar="المشي اليومي">Daily Walks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h4>
+          <ul class="footer-contact">
+            <li>📞 +1 (555) 123-4567</li>
+            <li>✉️ info@pawpalace.com</li>
+            <li>📍 123 Luxury Lane, Petville, CA 90210</li>
+          </ul>
+          <div class="footer-social">
+            <a href="#">f</a><a href="#">in</a><a href="#">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="translatable" data-en="© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved." data-ar="© 2024 فندق باو باليس - ملاذ فاخر للكلاب. جميع الحقوق محفوظة.">© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-services -->
+
+<!-- ===========================
+     PACKAGES PAGE
+     =========================== -->
+<div class="page" id="page-packages">
+
+  <div class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=80" alt="Packages" />
+    </div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1 class="translatable" data-en="Choose Your Package" data-ar="اختر حزمتك">Choose Your Package</h1>
+      <p class="translatable" data-en="Select the perfect care package for your furry friend" data-ar="اختر حزمة الرعاية المثالية لصديقك الفروي">Select the perfect care package for your furry friend</p>
+    </div>
+  </div>
+
+  <section class="packages-page-section">
+    <div class="container">
+
+      <div class="packages-grid-large">
+        <div class="package-card-large">
+          <div class="package-header">
+            <h3 class="translatable" data-en="Classic Care" data-ar="الرعاية الكلاسيكية">Classic Care</h3>
+            <div class="package-price-large">$89 <span class="translatable" data-en="/ per night" data-ar="/ لكل ليلة">/ per night</span></div>
+          </div>
+          <ul class="package-features-large">
+            <li class="translatable" data-en="Comfortable suite" data-ar="جناح مريح">Comfortable suite</li>
+            <li class="translatable" data-en="Daily meals" data-ar="وجبات يومية">Daily meals</li>
+            <li class="translatable" data-en="Basic grooming" data-ar="تنظيف أساسي">Basic grooming</li>
+            <li class="translatable" data-en="Play sessions" data-ar="جلسات اللعب">Play sessions</li>
+            <li class="translatable" data-en="Daily updates" data-ar="تحديثات يومية">Daily updates</li>
+          </ul>
+          <button class="btn-olive translatable" data-en="Book Classic" data-ar="احجز الكلاسيكي" onclick="showPage('booking',null)" style="width:100%;text-align:center;padding:12px;">Book Classic</button>
+        </div>
+
+        <div class="package-card-large featured">
+          <div class="package-header">
+            <h3 class="translatable" data-en="Premium Palace" data-ar="القصر الفاخر">Premium Palace</h3>
+            <div class="package-price-large">$159 <span class="translatable" data-en="/ per night" data-ar="/ لكل ليلة">/ per night</span></div>
+          </div>
+          <ul class="package-features-large">
+            <li class="translatable" data-en="Luxury Palace Suite" data-ar="جناح القصر الفاخر">Luxury Palace Suite</li>
+            <li class="translatable" data-en="Premium gourmet meals" data-ar="وجبات غورميه فاخرة">Premium gourmet meals</li>
+            <li class="translatable" data-en="Full spa grooming" data-ar="تنظيف منتجع صحي كامل">Full spa grooming</li>
+            <li class="translatable" data-en="1-on-1 training session" data-ar="جلسة تدريب فردية">1-on-1 training session</li>
+            <li class="translatable" data-en="Unlimited play time" data-ar="وقت لعب غير محدود">Unlimited play time</li>
+            <li class="translatable" data-en="Daily photo reports" data-ar="تقارير صور يومية">Daily photo reports</li>
+          </ul>
+          <button class="btn-primary translatable" data-en="Book Premium" data-ar="احجز فاخر" onclick="showPage('booking',null)" style="width:100%;text-align:center;padding:12px;">Book Premium</button>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:60px;" class="translatable" data-en="Add-On Services" data-ar="الخدمات الإضافية">Add-On Services</h2>
+      <p class="section-subtitle translatable" data-en="Enhance your package with these premium add-ons" data-ar="حسّن حزمتك مع هذه الإضافات الفاخرة">Enhance your package with these premium add-ons</p>
+      <div class="add-services-grid">
+        <div class="add-service-card">
+          <h4 class="translatable" data-en="Extra Bath Treatment" data-ar="معالجة حمام إضافية">Extra Bath Treatment</h4>
+          <div class="price">$25</div>
+        </div>
+        <div class="add-service-card">
+          <h4 class="translatable" data-en="Spa Bath Treatment" data-ar="معالجة حمام منتجع صحي">Spa Bath Treatment</h4>
+          <div class="price">$35</div>
+        </div>
+        <div class="add-service-card">
+          <h4 class="translatable" data-en="One-on-One Training" data-ar="تدريب فردي">One-on-One Training</h4>
+          <div class="price">$45</div>
+        </div>
+        <div class="add-service-card">
+          <h4 class="translatable" data-en="Special Care Open Play" data-ar="لعب مفتوح برعاية خاصة">Special Care Open Play</h4>
+          <div class="price">$20</div>
+        </div>
+        <div class="add-service-card">
+          <h4 class="translatable" data-en="Birthday Fun Package" data-ar="حزمة متعة عيد الميلاد">Birthday Fun Package</h4>
+          <div class="price">$55</div>
+        </div>
+        <div class="add-service-card">
+          <h4 class="translatable" data-en="Complimentary Photo Shoot" data-ar="جلسة تصوير مجانية">Complimentary Photo Shoot</h4>
+          <div class="price">$75</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section">
+    <div class="container">
+      <h2 class="section-title translatable" data-en="Package Information" data-ar="معلومات الحزمة">Package Information</h2>
+      <p class="section-subtitle translatable" data-en="Common questions about our packages and services." data-ar="أسئلة شائعة حول حزمنا وخدماتنا.">Common questions about our packages and services.</p>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="translatable" data-en="Can I switch packages during my dog's stay?" data-ar="هل يمكنني تبديل الحزم أثناء إقامة كلبي؟">Can I switch packages during my dog's stay?</span> <span class="arrow">▼</span>
+          </div>
+          <div class="faq-answer translatable" data-en="Yes, you can upgrade a classic package to a premium package at any time. Please contact our front desk staff to make the change. Please note that you can't downgrade a premium package once selected." data-ar="نعم، يمكنك ترقية الحزمة الكلاسيكية إلى حزمة فاخرة في أي وقت. يرجى الاتصال بموظفي مكتب الاستقبال لدينا لإجراء التغيير. يرجى ملاحظة أنه لا يمكنك تخفيض حزمة فاخرة بمجرد تحديدها.">Yes, you can upgrade a classic package to a premium package at any time. Please contact our front desk staff to make the change. Please note that you can't downgrade a premium package once selected.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="translatable" data-en="Are there discounts for extended bookings?" data-ar="هل هناك خصومات للحجوزات الممتدة؟">Are there discounts for extended bookings?</span> <span class="arrow">▼</span>
+          </div>
+          <div class="faq-answer translatable" data-en="Yes! We offer 10% off for stays of 5+ nights and 20% off for stays of 10+ nights. Please mention this when booking to apply the discount." data-ar="نعم! نقدم خصم 10% للإقامات التي تزيد عن 5 ليالٍ وخصم 20% للإقامات التي تزيد عن 10 ليالٍ. يرجى ذكر هذا عند الحجز لتطبيق الخصم.">Yes! We offer 10% off for stays of 5+ nights and 20% off for stays of 10+ nights. Please mention this when booking to apply the discount.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span class="translatable" data-en="What is included in all packages?" data-ar="ما الذي يتضمنه كل حزمة؟">What is included in all packages?</span> <span class="arrow">▼</span>
+          </div>
+          <div class="faq-answer translatable" data-en="All packages include daily feeding, fresh water, exercise time, basic health monitoring, and daily updates to owners. Premium packages include additional luxury amenities, spa treatments, and personalized care." data-ar="تتضمن جميع الحزم التغذية اليومية والمياه العذبة ووقت التمرين والمراقبة الصحية الأساسية والتحديثات اليومية للمالكين. تتضمن الحزم الفاخرة مرافق فاخرة إضافية وعلاجات منتجع صحي ورعاية شخصية.">All packages include daily feeding, fresh water, exercise time, basic health monitoring, and daily updates to owners. Premium packages include additional luxury amenities, spa treatments, and personalized care.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="translatable" data-en="Ready to Book Your Package?" data-ar="هل أنت مستعد لحجز حزمتك؟">Ready to Book Your Package?</h2>
+      <p class="translatable" data-en="Reserve your dog's stay today and give them the care they deserve." data-ar="احجز إقامة كلبك اليوم وأعطه الرعاية التي يستحقها.">Reserve your dog's stay today and give them the care they deserve.</p>
+      <button class="btn-primary translatable" data-en="Book Now" data-ar="احجز الآن" onclick="showPage('booking',null)">Book Now</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-icon">🐾</div>
+          <h3 class="translatable" data-en="Paw Palace Hotel" data-ar="فندق باو باليس">Paw Palace Hotel</h3>
+          <p class="translatable" data-en="Providing world-class care and luxury accommodations for your beloved canine companions since 2018." data-ar="توفير رعاية عالمية المستوى وإقامة فاخرة لرفاقك الكلاب الأعزاء منذ عام 2018.">Providing world-class care and luxury accommodations for your beloved canine companions since 2018.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Home" data-ar="الرئيسية" onclick="showPage('home',null)">Home</a></li>
+            <li><a href="#" class="translatable" data-en="Services" data-ar="الخدمات" onclick="showPage('services',null)">Services</a></li>
+            <li><a href="#" class="translatable" data-en="Packages" data-ar="الحزم" onclick="showPage('packages',null)">Packages</a></li>
+            <li><a href="#" class="translatable" data-en="Gallery" data-ar="المعرض" onclick="showPage('gallery',null)">Gallery</a></li>
+            <li><a href="#" class="translatable" data-en="Contact" data-ar="اتصل بنا" onclick="showPage('contact',null)">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Services" data-ar="الخدمات">Services</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Dog Boarding" data-ar="إقامة الكلاب">Dog Boarding</a></li>
+            <li><a href="#" class="translatable" data-en="Professional Grooming" data-ar="التنظيف الاحترافي">Professional Grooming</a></li>
+            <li><a href="#" class="translatable" data-en="Training Programs" data-ar="برامج التدريب">Training Programs</a></li>
+            <li><a href="#" class="translatable" data-en="Daily Walks" data-ar="المشي اليومي">Daily Walks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h4>
+          <ul class="footer-contact">
+            <li>📞 +1 (555) 123-4567</li>
+            <li>✉️ info@pawpalace.com</li>
+            <li>📍 123 Luxury Lane, Petville, CA 90210</li>
+          </ul>
+          <div class="footer-social">
+            <a href="#">f</a><a href="#">in</a><a href="#">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="translatable" data-en="© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved." data-ar="© 2024 فندق باو باليس - ملاذ فاخر للكلاب. جميع الحقوق محفوظة.">© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-packages -->
+
+<!-- ===========================
+     GALLERY PAGE
+     =========================== -->
+<div class="page" id="page-gallery">
+
+  <div class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=80" alt="Gallery" />
+    </div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1 class="translatable" data-en="Photo Gallery" data-ar="معرض الصور">Photo Gallery</h1>
+      <p class="translatable" data-en="Take a peek at our sanctuary facilities and happy guests" data-ar="ألقِ نظرة على منشآتنا والضيوف السعداء">Take a peek at our sanctuary facilities and happy guests</p>
+    </div>
+  </div>
+
+  <section class="gallery-section">
+    <div class="container">
+      <div class="gallery-filters">
+        <button class="filter-btn active translatable" data-en="All Photos" data-ar="جميع الصور" onclick="filterGallery('all',this)">All Photos</button>
+        <button class="filter-btn translatable" data-en="Facilities" data-ar="المنشآت" onclick="filterGallery('facilities',this)">Facilities</button>
+        <button class="filter-btn translatable" data-en="Happy Guests" data-ar="الضيوف السعداء" onclick="filterGallery('guests',this)">Happy Guests</button>
+        <button class="filter-btn translatable" data-en="Activities" data-ar="الأنشطة" onclick="filterGallery('activities',this)">Activities</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <div class="gallery-item tall" data-cat="facilities" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?w=600&q=80" alt="Dog in Costume" />
+          <div class="hover-info translatable" data-en="Dog in Costume" data-ar="كلب بزي">Dog in Costume</div>
+        </div>
+        <div class="gallery-item" data-cat="facilities" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1534361960057-19889db9621e?w=600&q=80" alt="Happy Dog" />
+          <div class="hover-info translatable" data-en="Happy Dog" data-ar="كلب سعيد">Happy Dog</div>
+        </div>
+        <div class="gallery-item" data-cat="guests" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1544568100-847a948585b9?w=600&q=80" alt="Outdoor Play" />
+          <div class="hover-info translatable" data-en="Outdoor Play" data-ar="اللعب في الهواء الطلق">Outdoor Play</div>
+        </div>
+        <div class="gallery-item" data-cat="guests" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1517849845537-4d257902454a?w=600&q=80" alt="Puppy Close Up" />
+          <div class="hover-info translatable" data-en="Puppy Close Up" data-ar="جرو قريب">Puppy Close Up</div>
+        </div>
+        <div class="gallery-item" data-cat="guests" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?w=600&q=80" alt="Dog on Bed" />
+          <div class="hover-info translatable" data-en="Dog on Bed" data-ar="كلب على السرير">Dog on Bed</div>
+        </div>
+        <div class="gallery-item" data-cat="guests" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?auto=format&fit=crop&w=800&q=80" alt="Golden Retriever" />
+          <div class="hover-info translatable" data-en="Golden Retriever" data-ar="جولدن ريتريفر">Golden Retriever</div>
+        </div>
+        <div class="gallery-item" data-cat="activities" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1530281700549-e82e7bf110d6?w=600&q=80" alt="Running Dog" />
+          <div class="hover-info translatable" data-en="Running Dog" data-ar="كلب يركض">Running Dog</div>
+        </div>
+        <div class="gallery-item" data-cat="facilities" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=600&q=80" alt="Dog Portrait" />
+          <div class="hover-info translatable" data-en="Dog Portrait" data-ar="صورة الكلب">Dog Portrait</div>
+        </div>
+        <div class="gallery-item" data-cat="activities" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1583512603805-3cc6b41f3edb?w=600&q=80" alt="Funny Dog" />
+          <div class="hover-info translatable" data-en="Funny Dog" data-ar="كلب مضحك">Funny Dog</div>
+        </div>
+        <div class="gallery-item" data-cat="guests" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=600&q=80" alt="Two Dogs Playing" />
+          <div class="hover-info translatable" data-en="Two Dogs Playing" data-ar="كلبان يلعبان">Two Dogs Playing</div>
+        </div>
+        <div class="gallery-item" data-cat="guests" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1503256207526-0d5d80fa2f47?w=600&q=80" alt="Small Puppy" />
+          <div class="hover-info translatable" data-en="Small Puppy" data-ar="جرو صغير">Small Puppy</div>
+        </div>
+        <div class="gallery-item" data-cat="activities" onclick="openLightbox(this)">
+          <img src="https://images.unsplash.com/photo-1518717758536-85ae29035b6d?w=600&q=80" alt="Dog Looking Up" />
+          <div class="hover-info translatable" data-en="Dog Looking Up" data-ar="كلب ينظر للأعلى">Dog Looking Up</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="container">
+      <h2 class="translatable" data-en="Want Your Dog to Experience This?" data-ar="هل تريد أن يعيش كلبك هذه التجربة؟">Want Your Dog to Experience This?</h2>
+      <p class="translatable" data-en="Book a stay today and see why dogs love Paw Palace Hotel." data-ar="احجز إقامة اليوم واكتشف لماذا تحب الكلاب فندق باو باليس.">Book a stay today and see why dogs love Paw Palace Hotel.</p>
+      <button class="btn-primary translatable" data-en="Book Now" data-ar="احجز الآن" onclick="showPage('booking',null)">Book Now</button>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-icon">🐾</div>
+          <h3 class="translatable" data-en="Paw Palace Hotel" data-ar="فندق باو باليس">Paw Palace Hotel</h3>
+          <p class="translatable" data-en="Providing world-class care and luxury accommodations for your beloved canine companions since 2018." data-ar="توفير رعاية عالمية المستوى وإقامة فاخرة لرفاقك الكلاب الأعزاء منذ عام 2018.">Providing world-class care and luxury accommodations for your beloved canine companions since 2018.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Home" data-ar="الرئيسية" onclick="showPage('home',null)">Home</a></li>
+            <li><a href="#" class="translatable" data-en="Services" data-ar="الخدمات" onclick="showPage('services',null)">Services</a></li>
+            <li><a href="#" class="translatable" data-en="Packages" data-ar="الحزم" onclick="showPage('packages',null)">Packages</a></li>
+            <li><a href="#" class="translatable" data-en="Gallery" data-ar="المعرض" onclick="showPage('gallery',null)">Gallery</a></li>
+            <li><a href="#" class="translatable" data-en="Contact" data-ar="اتصل بنا" onclick="showPage('contact',null)">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Services" data-ar="الخدمات">Services</h4>
+          <ul>
+            <li><a href="#">Dog Boarding</a></li>
+            <li><a href="#">Professional Grooming</a></li>
+            <li><a href="#">Training Programs</a></li>
+            <li><a href="#">Daily Walks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h4>
+          <ul class="footer-contact">
+            <li>📞 +1 (555) 123-4567</li>
+            <li>✉️ info@pawpalace.com</li>
+            <li>📍 123 Luxury Lane, Petville, CA 90210</li>
+          </ul>
+          <div class="footer-social">
+            <a href="#">f</a><a href="#">in</a><a href="#">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="translatable" data-en="© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved." data-ar="© 2024 فندق باو باليس - ملاذ فاخر للكلاب. جميع الحقوق محفوظة.">© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-gallery -->
+
+<!-- ===========================
+     CONTACT PAGE
+     =========================== -->
+<div class="page" id="page-contact">
+
+  <div class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=80" alt="Contact" />
+    </div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1 class="translatable" data-en="Get In Touch" data-ar="تواصل معنا">Get In Touch</h1>
+      <p class="translatable" data-en="We'd love to hear from you. Contact us for any questions or concerns." data-ar="نود أن نسمع منك. اتصل بنا لأي أسئلة أو مخاوف.">We'd love to hear from you. Contact us for any questions or concerns.</p>
+    </div>
+  </div>
+
+  <section class="contact-section">
+    <div class="container">
+
+      <div class="contact-info-row">
+        <div class="contact-info-card">
+          <div class="icon">📞</div>
+          <h4 class="translatable" data-en="Phone" data-ar="الهاتف">Phone</h4>
+          <p>+1 (555) 123-4567</p>
+        </div>
+        <div class="contact-info-card">
+          <div class="icon">✉️</div>
+          <h4 class="translatable" data-en="Email" data-ar="البريد الإلكتروني">Email</h4>
+          <p>info@pawpalace.com</p>
+        </div>
+        <div class="contact-info-card">
+          <div class="icon">📍</div>
+          <h4 class="translatable" data-en="Address" data-ar="العنوان">Address</h4>
+          <p>123 Luxury Lane, Petville, CA 90210</p>
+        </div>
+        <div class="contact-info-card">
+          <div class="icon">🕐</div>
+          <h4 class="translatable" data-en="Hours" data-ar="الساعات">Hours</h4>
+          <p class="translatable" data-en="Mon–Sun: 7am – 9pm" data-ar="الاثنين - الأحد: 7 صباحاً - 9 مساءً">Mon–Sun: 7am – 9pm</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-form-section">
+          <h2 class="translatable" data-en="Send Us a Message" data-ar="أرسل لنا رسالة">Send Us a Message</h2>
+          <p class="translatable" data-en="Fill out the form below and we'll get back to you as soon as possible." data-ar="املأ النموذج أدناه وسنرد عليك في أقرب وقت ممكن.">Fill out the form below and we'll get back to you as soon as possible.</p>
+          <form id="contactForm" onsubmit="submitContactForm(event)">
+            <div class="form-group">
+              <label class="translatable" data-en="Your Name *" data-ar="اسمك *">Your Name *</label>
+              <input type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="translatable" data-en="Phone Number" data-ar="رقم الهاتف">Phone Number</label>
+                <input type="tel" placeholder="Your phone number" />
+              </div>
+              <div class="form-group">
+                <label class="translatable" data-en="Email Address *" data-ar="عنوان البريد الإلكتروني *">Email Address *</label>
+                <input type="email" placeholder="Your email address" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="translatable" data-en="Subject" data-ar="الموضوع">Subject</label>
+              <select>
+                <option class="translatable" data-en="Select a subject" data-ar="اختر موضوعاً">Select a subject</option>
+                <option class="translatable" data-en="Booking Inquiry" data-ar="استفسار الحجز">Booking Inquiry</option>
+                <option class="translatable" data-en="Service Information" data-ar="معلومات الخدمة">Service Information</option>
+                <option class="translatable" data-en="Pricing" data-ar="التسعير">Pricing</option>
+                <option class="translatable" data-en="General Question" data-ar="سؤال عام">General Question</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="translatable" data-en="Message *" data-ar="الرسالة *">Message *</label>
+              <textarea placeholder="How can we help you?" required></textarea>
+            </div>
+            <button type="submit" class="btn-submit translatable" data-en="Send Message" data-ar="إرسال الرسالة">Send Message</button>
+            <div class="success-msg" id="contactSuccess">✅ <span class="translatable" data-en="Thank you! Your message has been sent. We'll get back to you soon." data-ar="شكراً لك! تم إرسال رسالتك. سنرد عليك قريباً.">Thank you! Your message has been sent. We'll get back to you soon.</span></div>
+          </form>
+        </div>
+
+        <div class="map-section">
+          <h2 class="translatable" data-en="Visit Our Facility" data-ar="زر منشأتنا">Visit Our Facility</h2>
+          <p class="translatable" data-en="We welcome you to visit our facility and see our luxury accommodations firsthand." data-ar="نرحب بك لزيارة منشأتنا ورؤية إقامتنا الفاخرة بنفسك.">We welcome you to visit our facility and see our luxury accommodations firsthand.</p>
+          <div class="map-placeholder">
+            <iframe
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-118.3%2C34.0%2C-118.2%2C34.1&layer=mapnik"
+              title="Map"
+            ></iframe>
+          </div>
+          <div class="why-choose">
+            <h4 class="translatable" data-en="Why Choose Paw Palace?" data-ar="لماذا تختار فندق باو باليس؟">Why Choose Paw Palace?</h4>
+            <ul>
+              <li class="translatable" data-en="State-of-the-art luxury facilities" data-ar="منشآت فاخرة حديثة">State-of-the-art luxury facilities</li>
+              <li class="translatable" data-en="Certified and experienced staff" data-ar="موظفون معتمدون وذوو خبرة">Certified and experienced staff</li>
+              <li class="translatable" data-en="24/7 veterinary access on site" data-ar="وصول بيطري 24/7 في الموقع">24/7 veterinary access on site</li>
+              <li class="translatable" data-en="Real-time updates to owners" data-ar="تحديثات فورية للمالكين">Real-time updates to owners</li>
+              <li class="translatable" data-en="Emergency veterinary care" data-ar="رعاية بيطرية طارئة">Emergency veterinary care</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-icon">🐾</div>
+          <h3 class="translatable" data-en="Paw Palace Hotel" data-ar="فندق باو باليس">Paw Palace Hotel</h3>
+          <p class="translatable" data-en="Providing world-class care and luxury accommodations for your beloved canine companions since 2018." data-ar="توفير رعاية عالمية المستوى وإقامة فاخرة لرفاقك الكلاب الأعزاء منذ عام 2018.">Providing world-class care and luxury accommodations for your beloved canine companions since 2018.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Home" data-ar="الرئيسية" onclick="showPage('home',null)">Home</a></li>
+            <li><a href="#" class="translatable" data-en="Services" data-ar="الخدمات" onclick="showPage('services',null)">Services</a></li>
+            <li><a href="#" class="translatable" data-en="Packages" data-ar="الحزم" onclick="showPage('packages',null)">Packages</a></li>
+            <li><a href="#" class="translatable" data-en="Gallery" data-ar="المعرض" onclick="showPage('gallery',null)">Gallery</a></li>
+            <li><a href="#" class="translatable" data-en="Contact" data-ar="اتصل بنا" onclick="showPage('contact',null)">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Services" data-ar="الخدمات">Services</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Dog Boarding" data-ar="إقامة الكلاب">Dog Boarding</a></li>
+            <li><a href="#" class="translatable" data-en="Professional Grooming" data-ar="التنظيف الاحترافي">Professional Grooming</a></li>
+            <li><a href="#" class="translatable" data-en="Training Programs" data-ar="برامج التدريب">Training Programs</a></li>
+            <li><a href="#" class="translatable" data-en="Daily Walks" data-ar="المشي اليومي">Daily Walks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h4>
+          <ul class="footer-contact">
+            <li>📞 +1 (555) 123-4567</li>
+            <li>✉️ info@pawpalace.com</li>
+            <li>📍 123 Luxury Lane, Petville, CA 90210</li>
+          </ul>
+          <div class="footer-social">
+            <a href="#">f</a><a href="#">in</a><a href="#">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="translatable" data-en="© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved." data-ar="© 2024 فندق باو باليس - ملاذ فاخر للكلاب. جميع الحقوق محفوظة.">© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-contact -->
+
+<!-- ===========================
+     BOOKING PAGE
+     =========================== -->
+<div class="page" id="page-booking">
+
+  <div class="page-hero">
+    <div class="page-hero-bg">
+      <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=1400&q=80" alt="Booking" />
+    </div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <h1 class="translatable" data-en="Book Your Stay" data-ar="احجز إقامتك">Book Your Stay</h1>
+      <p class="translatable" data-en="Reserve a luxury experience for your beloved companion" data-ar="احجز تجربة فاخرة لرفيقك الأعز">Reserve a luxury experience for your beloved companion</p>
+    </div>
+  </div>
+
+  <section class="booking-section">
+    <div class="container">
+      <div class="booking-grid">
+
+        <div class="booking-form-card">
+          <h2 class="translatable" data-en="Reservation Details" data-ar="تفاصيل الحجز">Reservation Details</h2>
+          <p class="translatable" data-en="Fill in the details below to complete your booking." data-ar="املأ التفاصيل أدناه لإكمال حجزك.">Fill in the details below to complete your booking.</p>
+
+          <form id="bookingForm" onsubmit="submitBookingForm(event)">
+            <div class="form-section-title translatable" data-en="Personal Information" data-ar="المعلومات الشخصية">Personal Information</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="translatable" data-en="First Name *" data-ar="الاسم الأول *">First Name *</label>
+                <input type="text" placeholder="First name" required />
+              </div>
+              <div class="form-group">
+                <label class="translatable" data-en="Last Name *" data-ar="الاسم الأخير *">Last Name *</label>
+                <input type="text" placeholder="Last name" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="translatable" data-en="Email Address *" data-ar="عنوان البريد الإلكتروني *">Email Address *</label>
+                <input type="email" placeholder="Your email" required />
+              </div>
+              <div class="form-group">
+                <label class="translatable" data-en="Phone Number *" data-ar="رقم الهاتف *">Phone Number *</label>
+                <input type="tel" placeholder="Your phone" required />
+              </div>
+            </div>
+
+            <div class="form-section-title translatable" data-en="Stay Details" data-ar="تفاصيل الإقامة">Stay Details</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="translatable" data-en="Check-in Date *" data-ar="تاريخ الوصول *">Check-in Date *</label>
+                <input type="date" required />
+              </div>
+              <div class="form-group">
+                <label class="translatable" data-en="Check-out Date *" data-ar="تاريخ المغادرة *">Check-out Date *</label>
+                <input type="date" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="translatable" data-en="Package Type *" data-ar="نوع الحزمة *">Package Type *</label>
+              <select required>
+                <option value="" class="translatable" data-en="Select a package" data-ar="اختر حزمة">Select a package</option>
+                <option class="translatable" data-en="Classic Care – $89/night" data-ar="الرعاية الكلاسيكية - 89 دولار / ليلة">Classic Care – $89/night</option>
+                <option class="translatable" data-en="Premium Palace – $159/night" data-ar="القصر الفاخر - 159 دولار / ليلة">Premium Palace – $159/night</option>
+              </select>
+            </div>
+
+            <div class="form-section-title translatable" data-en="Dog Information" data-ar="معلومات الكلب">Dog Information</div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="translatable" data-en="Dog's Name *" data-ar="اسم الكلب *">Dog's Name *</label>
+                <input type="text" placeholder="Dog's name" required />
+              </div>
+              <div class="form-group">
+                <label class="translatable" data-en="Breed *" data-ar="السلالة *">Breed *</label>
+                <input type="text" placeholder="Breed" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="translatable" data-en="Age" data-ar="العمر">Age</label>
+                <input type="text" placeholder="e.g. 3 years" />
+              </div>
+              <div class="form-group">
+                <label class="translatable" data-en="Weight" data-ar="الوزن">Weight</label>
+                <input type="text" placeholder="e.g. 15 kg" />
+              </div>
+            </div>
+
+            <div class="form-section-title translatable" data-en="Additional Information" data-ar="معلومات إضافية">Additional Information</div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="vaccinated" />
+              <label for="vaccinated" class="translatable" data-en="My dog is fully vaccinated" data-ar="كلبي محصن بالكامل">My dog is fully vaccinated</label>
+            </div>
+            <div class="checkbox-group">
+              <input type="checkbox" id="neutered" />
+              <label for="neutered" class="translatable" data-en="My dog is spayed/neutered" data-ar="تم تعقيم كلبي">My dog is spayed/neutered</label>
+            </div>
+            <div class="form-group">
+              <label class="translatable" data-en="Special Instructions or Notes" data-ar="تعليمات خاصة أو ملاحظات">Special Instructions or Notes</label>
+              <textarea placeholder="Any special dietary needs, medical conditions, or preferences..."></textarea>
+            </div>
+
+            <button type="submit" class="btn-submit translatable" data-en="Confirm Reservation" data-ar="تأكيد الحجز">Confirm Reservation</button>
+            <div class="success-msg" id="bookingSuccess">✅ <span class="translatable" data-en="Reservation confirmed! We'll contact you shortly with details." data-ar="تم تأكيد الحجز! سنتصل بك قريباً بالتفاصيل.">Reservation confirmed! We'll contact you shortly with details.</span></div>
+          </form>
+        </div>
+
+        <div class="booking-sidebar">
+          <div class="booking-info-card">
+            <h3 class="translatable" data-en="Booking Information" data-ar="معلومات الحجز">Booking Information</h3>
+            <ul>
+              <li class="translatable" data-en="Free cancellation up to 48 hours before check-in" data-ar="إلغاء مجاني حتى 48 ساعة قبل الوصول">Free cancellation up to 48 hours before check-in</li>
+              <li class="translatable" data-en="All vaccinations are required at check-in" data-ar="جميع التطعيمات مطلوبة عند الوصول">All vaccinations are required at check-in</li>
+              <li class="translatable" data-en="24/7 customer support available" data-ar="دعم العملاء 24/7 متاح">24/7 customer support available</li>
+              <li class="translatable" data-en="Secure payment processing" data-ar="معالجة الدفع الآمنة">Secure payment processing</li>
+              <li class="translatable" data-en="Instant confirmation email" data-ar="بريد تأكيد فوري">Instant confirmation email</li>
+            </ul>
+          </div>
+          <div class="booking-dog-img">
+            <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=600&q=80" alt="Happy Dog" />
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo-icon">🐾</div>
+          <h3 class="translatable" data-en="Paw Palace Hotel" data-ar="فندق باو باليس">Paw Palace Hotel</h3>
+          <p class="translatable" data-en="Providing world-class care and luxury accommodations for your beloved canine companions since 2018." data-ar="توفير رعاية عالمية المستوى وإقامة فاخرة لرفاقك الكلاب الأعزاء منذ عام 2018.">Providing world-class care and luxury accommodations for your beloved canine companions since 2018.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Quick Links" data-ar="روابط سريعة">Quick Links</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Home" data-ar="الرئيسية" onclick="showPage('home',null)">Home</a></li>
+            <li><a href="#" class="translatable" data-en="Services" data-ar="الخدمات" onclick="showPage('services',null)">Services</a></li>
+            <li><a href="#" class="translatable" data-en="Packages" data-ar="الحزم" onclick="showPage('packages',null)">Packages</a></li>
+            <li><a href="#" class="translatable" data-en="Gallery" data-ar="المعرض" onclick="showPage('gallery',null)">Gallery</a></li>
+            <li><a href="#" class="translatable" data-en="Contact" data-ar="اتصل بنا" onclick="showPage('contact',null)">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Services" data-ar="الخدمات">Services</h4>
+          <ul>
+            <li><a href="#" class="translatable" data-en="Dog Boarding" data-ar="إقامة الكلاب">Dog Boarding</a></li>
+            <li><a href="#" class="translatable" data-en="Professional Grooming" data-ar="التنظيف الاحترافي">Professional Grooming</a></li>
+            <li><a href="#" class="translatable" data-en="Training Programs" data-ar="برامج التدريب">Training Programs</a></li>
+            <li><a href="#" class="translatable" data-en="Daily Walks" data-ar="المشي اليومي">Daily Walks</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="translatable" data-en="Contact Us" data-ar="اتصل بنا">Contact Us</h4>
+          <ul class="footer-contact">
+            <li>📞 +1 (555) 123-4567</li>
+            <li>✉️ info@pawpalace.com</li>
+            <li>📍 123 Luxury Lane, Petville, CA 90210</li>
+          </ul>
+          <div class="footer-social">
+            <a href="#">f</a><a href="#">in</a><a href="#">📷</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="translatable" data-en="© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved." data-ar="© 2024 فندق باو باليس - ملاذ فاخر للكلاب. جميع الحقوق محفوظة.">© 2024 Paw Palace Hotel – Luxury Canine Retreat. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+</div><!-- /page-booking -->
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="lightboxImg" src="" alt="Gallery" />
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
